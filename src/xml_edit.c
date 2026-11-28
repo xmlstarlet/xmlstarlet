@@ -343,7 +343,11 @@ edInsert(xmlDocPtr doc, xmlNodeSetPtr nodes, const char *val, const char *name,
         }
         else if (type == XML_ELEM)
         {
-            node = xmlNewDocNode(doc, NULL /* TODO: NS */, BAD_CAST name, BAD_CAST val);
+            /* xmlNewDocNode() parses its content as markup, so escape the
+               value to keep it literal, as update_string() does for -u */
+            xmlChar* content = xmlEncodeSpecialChars(doc, BAD_CAST val);
+            node = xmlNewDocNode(doc, NULL /* TODO: NS */, BAD_CAST name, content);
+            xmlFree(content);
             if (mode > 0)
                 xmlAddNextSibling(nodes->nodeTab[i], node);
             else if (mode < 0)

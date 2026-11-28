@@ -1,0 +1,16 @@
+#!/bin/sh
+# 'ed -s/-i/-a -t elem -v' puts the value in literally, the same as -u (see
+# ed-literal) and as -t attr and -t text. xmlNewDocNode() parses its content
+# as markup, so a bare & used to be dropped or blank the element, and &amp;
+# and &#65; came out decoded.
+./xmlstarlet ed -s /r/x -t elem -n sub -v '"<>& &quot; &amp; &lt; &gt; &#65;' \
+                -i /r/x -t elem -n before -v 'A & B' \
+                -a /r/x -t elem -n after -v 'A & B' << EOT
+<r><x/></r>
+EOT
+echo $?
+# An empty or missing value still gives an empty element.
+./xmlstarlet ed -s /r -t elem -n e -v '' -s /r -t elem -n m << EOT
+<r/>
+EOT
+echo $?

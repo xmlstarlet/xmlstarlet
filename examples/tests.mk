@@ -45,6 +45,7 @@ examples/ed-expr\
 examples/ed-expr-children\
 examples/ed-insert\
 examples/ed-literal\
+examples/ed-literal-elem\
 examples/ed-move\
 examples/ed-namespace\
 examples/ed-nop\

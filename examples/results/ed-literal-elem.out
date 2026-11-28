@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<r>
+  <before>A &amp; B</before>
+  <x>
+    <sub>"&lt;&gt;&amp; &amp;quot; &amp;amp; &amp;lt; &amp;gt; &amp;#65;</sub>
+  </x>
+  <after>A &amp; B</after>
+</r>
+0
+<?xml version="1.0"?>
+<r>
+  <e/>
+  <m/>
+</r>
+0
